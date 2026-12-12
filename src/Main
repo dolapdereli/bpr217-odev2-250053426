@@ -1,1 +1,58 @@
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("BPR217 Ödev 2 | Samet eren Gürpınar | 250053426");
 
+        Gonderi[] gonderiler = {
+                new StandartGonderi("KG204811", "Kaan Demirci", "Merve Acar", 2.5),
+                new StandartGonderi("KG204812", "Buse Karahan", "Cemre Tekin", 6.0),
+                new EkspresGonderi("KG204813", "Mert Polat", "Eda Keskin", 1.5, true),
+                new EkspresGonderi("KG204814", "Irem Aydin", "Tarik Korkmaz", 4.5, false),
+                new SogukZincirGonderi("KG204815", "Ege Eczane Deposu", "Alanya Saglik Merkezi", 5.0, -14),
+                new SogukZincirGonderi("KG204816", "Ciftlik Sut Urunleri", "Sahil Market", 7.5, 5),
+                new UluslararasiGonderi("KG204817", "Anadolu Seramik", "Lukas Hoffmann", 9.0, "Almanya", 410.0),
+                new UluslararasiGonderi("KG204818", "Toros Baharat", "Claire Moreau", 3.2, "Fransa", 185.0)
+        };
+
+        // Tek donguyle tum gonderilerin etiketini yazdirma
+        for (Gonderi gonderi : gonderiler) {
+            gonderi.etiketYazdir();
+        }
+
+        // Toplam ciro en pahali gonderinin takip no ve double ortalama teslim gunu
+        double toplamCiro = 0.0;
+        int toplamTeslimGun = 0;
+        Gonderi enPahali = gonderiler[0];
+
+        for (Gonderi gonderi : gonderiler) {
+            double tutar = gonderi.ucretHesapla();
+            toplamCiro += tutar;
+            toplamTeslimGun += gonderi.teslimGunu();
+            if (tutar > enPahali.ucretHesapla()) {
+                enPahali = gonderi;
+            }
+        }
+
+        double ortalamaTeslimSuresi = (double) toplamTeslimGun / gonderiler.length;
+        System.out.printf("Toplam Ciro: %.2f TL%n", toplamCiro);
+        System.out.println("En Pahali Gonderi Takip No: " + enPahali.getTakipNo());
+        System.out.printf("Ortalama Teslim Gunu: %.2f%n", ortalamaTeslimSuresi);
+
+        // Ayni gun teslim edilen ekspres gonderileri sayma
+        int ayniGunEkspresAdedi = 0;
+        for (Gonderi gonderi : gonderiler) {
+            if (gonderi instanceof EkspresGonderi) {
+                EkspresGonderi ekspresGonderi = (EkspresGonderi) gonderi;
+                if (ekspresGonderi.isAyniGun()) {
+                    ayniGunEkspresAdedi++;
+                }
+            }
+        }
+        System.out.println("Ayni gun teslim edilen ekspres gonderi sayisi: " + ayniGunEkspresAdedi);
+
+        // %15 indirimli ucret hesaplama
+        double indirimliTutar = gonderiler[2].ucretHesapla(15.0);
+        System.out.printf("%s takip nolu gonderinin %%15 indirimli ucreti: %.2f TL%n",
+                gonderiler[2].getTakipNo(), indirimliTutar);
+
+    }
+}
